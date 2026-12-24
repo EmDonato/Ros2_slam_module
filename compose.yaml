@@ -15,10 +15,13 @@ services:
         GID: ${HOST_GID:-1000}
     network_mode: host
     environment:
+      LD_PRELOAD: libros2_pulse.so
+      ROS_TOPIC_STATS_OUTPUT_FILE: /pulse/slam.log
       RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
       ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
       ROS_LOCALHOST_ONLY: 0
     volumes:
+      - /tmp/pulse:/pulse
       - ${PIROBOT_SLAM_CONFIG:-./config/slam_toolbox_config.yaml}:/ws/config/slam_toolbox_config.yaml:ro
       - ./data:/data
     command:
